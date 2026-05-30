@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌈 Mundo Feliz — Juegos para Niños</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== PANTALLA DE BIENVENIDA ===== -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-bg">
+      <div class="bubble b1"></div>
+      <div class="bubble b2"></div>
+      <div class="bubble b3"></div>
+      <div class="bubble b4"></div>
+      <div class="bubble b5"></div>
+    </div>
+
+    <div class="welcome-content">
+      <div class="logo-wrap">
+        <div class="logo-icon">🌟</div>
+        <h1 class="logo-title">Mundo Feliz</h1>
+        <p class="logo-sub">¡Bienvenido a tu espacio de juegos!</p>
+      </div>
+
+      <div class="character-row">
+        <span class="char" style="animation-delay:0s">🐸</span>
+        <span class="char" style="animation-delay:.15s">🦋</span>
+        <span class="char" style="animation-delay:.3s">🌸</span>
+        <span class="char" style="animation-delay:.45s">🐥</span>
+        <span class="char" style="animation-delay:.6s">🌈</span>
+        <span class="char" style="animation-delay:.75s">🐬</span>
+        <span class="char" style="animation-delay:.9s">🦄</span>
+      </div>
+
+      <h2 class="mode-title">¿Cómo quieres jugar hoy?</h2>
+
+      <div class="mode-cards">
+        <button class="mode-card" id="btn-solo" onclick="elegirModo('solo')">
+          <div class="mode-emoji">🧒</div>
+          <div class="mode-label">Individual</div>
+          <div class="mode-desc">¡Juega tú solo a tu ritmo!</div>
+        </button>
+        <button class="mode-card" id="btn-multi" onclick="elegirModo('multi')">
+          <div class="mode-emoji">👨‍👩‍👧‍👦</div>
+          <div class="mode-label">Multijugador</div>
+          <div class="mode-desc">¡Juega con hasta 4 amigos!</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA MULTIJUGADOR: NOMBRES ===== -->
+  <div id="screen-players" class="screen">
+    <div class="welcome-bg soft">
+      <div class="bubble b1"></div>
+      <div class="bubble b3"></div>
+      <div class="bubble b5"></div>
+    </div>
+
+    <div class="players-content">
+      <button class="back-btn" onclick="volver('screen-welcome')">← Volver</button>
+      <h2 class="section-title">👥 ¿Cuántos jugadores son?</h2>
+
+      <div class="player-count-row">
+        <button class="count-btn active" data-count="2" onclick="elegirCantidad(2)">2</button>
+        <button class="count-btn" data-count="3" onclick="elegirCantidad(3)">3</button>
+        <button class="count-btn" data-count="4" onclick="elegirCantidad(4)">4</button>
+      </div>
+
+      <div id="player-inputs" class="player-inputs"></div>
+
+      <button class="big-btn" onclick="confirmarJugadores()">¡Listo! Jugar 🎮</button>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA GALERÍA DE JUEGOS ===== -->
+  <div id="screen-gallery" class="screen">
+    <div class="welcome-bg gallery-bg">
+      <div class="bubble b2"></div>
+      <div class="bubble b4"></div>
+    </div>
+
+    <div class="gallery-content">
+      <div class="gallery-header">
+        <button class="back-btn" onclick="volverAlInicio()">← Inicio</button>
+        <div id="players-banner" class="players-banner"></div>
+      </div>
+
+      <h2 class="section-title">🎮 ¡Elige tu juego!</h2>
+
+      <div class="games-grid">
+
+        <div class="game-card" style="--card-color: #FFD6E7; --card-accent: #FF85A1;">
+          <div class="game-icon">🧩</div>
+          <div class="game-info">
+            <h3>Rompecabezas</h3>
+            <p>Arma las piezas y forma la imagen</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('puzzle')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #D6F0FF; --card-accent: #5BB8F5;">
+          <div class="game-icon">🎨</div>
+          <div class="game-info">
+            <h3>Dibujo y Pintura</h3>
+            <p>Colorea y crea tus obras de arte</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('paint')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #E8F5D6; --card-accent: #7CC44E;">
+          <div class="game-icon">🔤</div>
+          <div class="game-info">
+            <h3>Pupiletras</h3>
+            <p>Encuentra las letras escondidas</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('wordsearch')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #FFF3D6; --card-accent: #FFB830;">
+          <div class="game-icon">⭕</div>
+          <div class="game-info">
+            <h3>Tres en Raya</h3>
+            <p>¡Gana con 3 en línea!</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('tictactoe')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #F0D6FF; --card-accent: #C07BF5;">
+          <div class="game-icon">🃏</div>
+          <div class="game-info">
+            <h3>Solitario</h3>
+            <p>Ordena las cartas con calma</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('solitaire')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #FFE8D6; --card-accent: #FF8C5A;">
+          <div class="game-icon">📝</div>
+          <div class="game-info">
+            <h3>Sopa de Letras</h3>
+            <p>Busca las palabras en la sopa</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('soup')">¡Jugar! ▶</button>
+        </div>
+
+        <div class="game-card" style="--card-color: #D6FFF0; --card-accent: #3ECFA0;">
+          <div class="game-icon">🔍</div>
+          <div class="game-info">
+            <h3>Encontrar Pares</h3>
+            <p>¡Encuentra las parejas iguales!</p>
+          </div>
+          <button class="play-btn" onclick="abrirJuego('memory')">¡Jugar! ▶</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA DE JUEGO ===== -->
+  <div id="screen-game" class="screen">
+    <div id="game-container"></div>
+  </div>
+
+  <!-- ===== CONFETI DE CELEBRACIÓN ===== -->
+  <div id="confetti-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
